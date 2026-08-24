@@ -1,0 +1,10 @@
+{
+  "id": "fp-vuln-scan-mismatch",
+  "title": "漏洞探测类告警但资产无对应组件（指纹不匹配误报）",
+  "kind": "false_positive",
+  "fingerprints": ["漏洞利用", "漏洞攻击", "POC", "exploit", "组件不匹配"],
+  "anti_fingerprints": ["命中回显", "执行成功", "代码执行"],
+  "body": "## 判定要点\n- IPS 检出某组件漏洞利用（如 Weblogic/Shiro/Fastjson），但资产清单中目标主机无该组件\n- 探测无回显、无后续利用行为 → 误报（撞库式扫描）\n- 需先查资产指纹（tools: list_vulns / 资产详情）再下结论\n## 处置\n1. 核对资产组件指纹\n2. 无组件 → 标记误报\n3. 有组件且命中 → 升级真实，联动漏洞闭环（修复优先级 VPT）",
+  "source": "seed",
+  "provenance": "PVS 引擎被动扫描误报模式"
+}

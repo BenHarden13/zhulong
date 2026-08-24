@@ -1,0 +1,20 @@
+[
+  {
+    "name": "多层编码特征",
+    "kind": "regex",
+    "value": "%13|%u0000|%00|\\x00",
+    "weight": 2.5,
+    "reason": "识别非标准空白符编码，常用于绕过字符过滤规则",
+    "provenance": "llm-distilled",
+    "gain_on_misses": 7
+  },
+  {
+    "name": "畸形HTTP头",
+    "kind": "regex",
+    "value": "HTTP/[0-9]\\.[0-9]\n\n|\r\r|\n\r\n",
+    "weight": 2.2,
+    "reason": "样本中包含非标准CRLF分隔符导致协议解析异常",
+    "provenance": "llm-distilled",
+    "gain_on_misses": 2
+  }
+]

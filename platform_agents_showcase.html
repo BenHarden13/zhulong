@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>烛龙 ZhulongSec · 平台智能体效果展示</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #0d1117; color: #c9d1d9; padding: 20px; }
+.header { text-align: center; margin-bottom: 30px; }
+.header h1 { font-size: 28px; color: #58a6ff; margin-bottom: 8px; }
+.header p { color: #8b949e; font-size: 14px; }
+.stats { display: flex; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+.stat-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; flex: 1; min-width: 180px; text-align: center; }
+.stat-card .num { font-size: 36px; font-weight: bold; color: #58a6ff; }
+.stat-card .label { font-size: 13px; color: #8b949e; margin-top: 5px; }
+.section { margin-bottom: 30px; }
+.section h2 { font-size: 20px; color: #f0f6fc; margin-bottom: 15px; border-bottom: 1px solid #30363d; padding-bottom: 8px; }
+.agent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 15px; }
+.agent-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; transition: border-color 0.3s; }
+.agent-card:hover { border-color: #58a6ff; }
+.agent-card .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; margin-bottom: 8px; }
+.badge-advanced { background: #1f6feb; color: #fff; }
+.badge-simple { background: #238636; color: #fff; }
+.badge-toolset { background: #8957e5; color: #fff; }
+.agent-card h3 { font-size: 16px; color: #f0f6fc; margin-bottom: 6px; }
+.agent-card .id { font-size: 12px; color: #8b949e; font-family: monospace; margin-bottom: 8px; }
+.agent-card .desc { font-size: 13px; color: #c9d1d9; line-height: 1.6; }
+.agent-card .modules { font-size: 12px; color: #8b949e; margin-top: 8px; }
+.workflow-diagram { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-bottom: 15px; overflow-x: auto; }
+.workflow-node { display: inline-block; background: #21262d; border: 1px solid #30363d; border-radius: 6px; padding: 8px 16px; margin: 4px; font-size: 13px; color: #c9d1d9; white-space: nowrap; }
+.workflow-arrow { display: inline-block; color: #58a6ff; margin: 0 4px; font-size: 18px; }
+.test-result { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.test-result h4 { font-size: 15px; color: #f0f6fc; margin-bottom: 8px; }
+.test-result .meta { font-size: 12px; color: #8b949e; margin-bottom: 8px; }
+.test-result .content { font-size: 13px; color: #c9d1d9; line-height: 1.6; max-height: 300px; overflow-y: auto; background: #0d1117; padding: 12px; border-radius: 6px; border: 1px solid #30363d; }
+.test-result pre { white-space: pre-wrap; word-wrap: break-word; }
+.tag { display: inline-block; background: #238636; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-right: 4px; }
+.tag-fail { background: #da3633; }
+.tag-warn { background: #d29922; color: #000; }
+.footer { text-align: center; color: #8b949e; font-size: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #30363d; }
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🐉 烛龙 ZhulongSec · 深信服AI安全平台智能体效果展示</h1>
+<p>基于深信服AI安全平台内置垂域大模型（运营GPT、检测GPT）和低代码编排引擎开发</p>
+</div>
+
+<div class="stats">
+<div class="stat-card"><div class="num">8</div><div class="label">烛龙智能体</div></div>
+<div class="stat-card"><div class="num">3</div><div class="label">Advanced工作流</div></div>
+<div class="stat-card"><div class="num">4</div><div class="label">Simple智能体</div></div>
+<div class="stat-card"><div class="num">15</div><div class="label">平台MCP工具</div></div>
+<div class="stat-card"><div class="num">10/10</div><div class="label">研判准确率</div></div>
+<div class="stat-card"><div class="num">9/10</div><div class="label">三重门通过率</div></div>
+</div>
+
+<div class="section">
+<h2>📋 平台智能体列表</h2>
+<div class="agent-grid">
+
+<div class="agent-card">
+<span class="badge badge-advanced">ADVANCED</span>
+<h3>烛龙·XDR安全告警研判官(MCP工具版)</h3>
+<div class="id">6a8af356fe546c5f33a363f2</div>
+<div class="desc">接入平台内置MCP工具(alerts_安全告警查询)，通过低代码编排引擎构建6节点工作流，自动查询XDR告警数据并由运营大模型研判分析。</div>
+<div class="modules">节点: userGuide → workflowStart → code(时间解析) → tool(MCP alerts) → chatNode(研判) → answerNode</div>
+<div class="workflow-diagram">
+<span class="workflow-node">workflowStart</span><span class="workflow-arrow">→</span>
+<span class="workflow-node">code(时间解析)</span><span class="workflow-arrow">→</span>
+<span class="workflow-node">tool(MCP alerts)</span><span class="workflow-arrow">→</span>
+<span class="workflow-node">chatNode(研判)</span><span class="workflow-arrow">→</span>
+<span class="workflow-node">answerNode</span>
+</div>
+</div>
+
+<div class="agent-card">
+<span class="badge badge-advanced">ADVANCED</span>
+<h3>烛龙·安全告警研判官(工作流版)</h3>
+<div class="id">6a8aeeacfe546c5f33a35f9d</div>
+<div class="desc">4节点工作流，使用平台内置qwen3-32b大模型，专业告警研判分析系统提示词，输出Markdown格式报告。</div>
+<div class="modules">节点: userGuide → workflowStart → chatNode(烛龙研判) → answerNode</div>
+<div class="workflow-diagram">
+<span class="workflow-node">workflowStart</span><span class="workflow-arrow">→</span>
+<span class="workflow-node">chatNode(研判)</span><span class="workflow-arrow">→</span>
+<span class="workflow-node">answerNode</span>
+</div>
+</div>
+
+<div class="agent-card">
+<span class="badge badge-advanced">ADVANCED</span>
+<h3>烛龙·安全运营报告智能体(XDR版)</h3>
+<div class="id">6a8aef87fe546c5f33a36157</div>
+<div class="desc">66模块完整工作流，含14个MCP tool节点、16个code节点、5个ifElse、4个loop。从安全运营报告生成智能体复制。</div>
+<div class="modules">模块: userGuide(1) + workflowStart(1) + code(16) + ifElse(5) + chatNode(8) + answerNode(8) + tool(14) + loop(4) + loopStart(4) + loopEnd(4)</div>
+</div>
+
+<div class="agent-card">
+<span class="badge badge-simple">SIMPLE</span>
+<h3>烛龙·告警误报剔除官</h3>
+<div class="id">6a8ae58ffe546c5f33a35775</div>
+<div class="desc">基于平台内置qwen3-32b大模型，对XDR告警数据进行深度分析，识别真实威胁，剔除误报。支持推理过程输出(reasoning_content)。</div>
+<div class="modules">节点: userGuide + workflowStart + chatNode</div>
+</div>
+
+<div class="agent-card">
+<span class="badge badge-simple">SIMPLE</span>
+<h3>烛龙·安全运营报告生成官</h3>
+<div class="id">6a8ae591fe546c5f33a357b8</div>
+<div class="desc">自动生成安全运营报告，整合事件、告警、漏洞、弱密码等多维度数据。</div>
+</div>
+
+<div class="agent-card">
+<span class="badge badge-simple">SIMPLE</span>
+<h3>烛龙·漏洞排查与闭环官</h3>
+<div class="id">6a8ae592fe546c5f33a357fb</div>
+<div class="desc">漏洞排查与处置闭环，对接XDR脆弱性数据。</div>
+</div>
+
+<div class="agent-card">
+<span class="badge badge-simple">SIMPLE</span>
+<h3>烛龙·安全通报调查官</h3>
+<div class="id">6a8ae593fe546c5f33a3583e</div>
+<div class="desc">安全通报事件调查分析，关联威胁情报。</div>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<h2>🧪 实测效果</h2>
+
+<div class="test-result">
+<h4>测试1: 真实XDR告警 → 烛龙·告警误报剔除官</h4>
+<div class="meta">⏱ 33.8s | 📝 2425字报告 + 2046字推理 | 🏷 <span class="tag">PASS</span></div>
+<div class="content">
+<pre>告警: WebLogic Server wls9-async 远程代码执行漏洞 (CVE-2019-2729)
+源IP: 10.100.4.94 → 目标IP: 10.100.4.101:7001
+攻击路径: /_async/AsyncResponseService
+
+=== 分析结果 ===
+
+### 1. 告警核心信息
+- 漏洞名称：WebLogic Server wls9-async 远程代码执行漏洞（CVE-2019-2729）
+- 严重性：4（高危）
+- 攻击特征：源IP 10.100.4.94（内网），目标 10.100.4.101:7001（WebLogic管理端口）
+
+### 2. 关键证据链
+- CVE-2019-2729 典型利用路径 /_async/AsyncResponseService
+- SOAP请求含Java反序列化负载
+- cmd参数: id（命令执行测试）
+- HTTP响应202 Accepted（请求已接收）
+
+### 3. 风险评估
+- 高风险：攻击成功可完全控制服务器
+- 源IP为内网，可能为已被入侵的跳板机
+
+### 4. 响应建议
+1. 立即隔离目标服务器 10.100.4.101
+2. 升级WebLogic至12.2.1.4.0+
+3. 检查WebLogic访问日志确认攻击是否成功
+4. 配置WAF规则阻断反序列化攻击
+5. 分析源IP 10.100.4.94排查横向渗透</pre>
+</div>
+</div>
+
+<div class="test-result">
+<h4>测试2: 真实XDR告警 → 烛龙·安全告警研判官(工作流版)</h4>
+<div class="meta">⏱ 12.9s | 📝 1359字报告 | 🏷 <span class="tag">PASS</span> | 工作流: workflowStart→chatNode→answerNode</div>
+<div class="content">
+<pre>告警: WebLogic CVE-2019-2729 RCE
+
+# 安全告警分析报告
+
+## 1. 攻击类型
+WebLogic Server wls9-async 远程代码执行漏洞 (CVE-2019-2729)
+攻击者通过HTTP协议利用反序列化漏洞，发送恶意SOAP请求，尝试执行任意命令。
+
+## 2. 风险研判
+风险等级：高危（4/5）
+- 攻击成功后可导致目标服务器被完全控制
+- 使用AsyncResponseService接口注入恶意序列化对象
+- 请求头包含cmd: id命令执行标识
+
+## 3. 受影响资产
+| 资产类型   | IP地址          | 说明                      |
+|------------|-----------------|---------------------------|
+| 攻击源IP   | 10.100.4.94     | 发起攻击的主机            |
+| 受害目标IP | 10.100.4.101    | 暴露WebLogic服务的资产    |
+| 服务端口   | 7001 (HTTP)     | WebLogic默认管理端口      |
+
+## 4. 处置建议
+1. 隔离受影响资产 10.100.4.101
+2. 应用Oracle官方补丁 CPU 2019-07
+3. 配置WAF规则阻断/_async/AsyncResponseService异常POST请求
+4. 部署EDR/XDR规则监控java反序列化攻击特征</pre>
+</div>
+</div>
+
+<div class="test-result">
+<h4>测试3: 模拟SQL注入告警 → 烛龙·安全告警研判官(工作流版)</h4>
+<div class="meta">⏱ 14.7s | 📝 1088字报告 | 🏷 <span class="tag">PASS</span></div>
+<div class="content">
+<pre>告警: SQL注入攻击 (192.168.1.100 → 10.0.0.5:8080)
+
+# 安全告警分析报告
+
+## 1. 攻击类型
+SQL注入攻击 - 恶意SQL语法请求，目标Web服务接口
+
+## 2. 风险研判
+风险等级：高风险
+- 可导致数据库敏感信息泄露
+- 攻击者可能横向渗透至内部网络
+
+## 3. 受影响资产
+| 资产类型 | IP地址/端口       | 说明                         |
+|----------|------------------|------------------------------|
+| 攻击源   | 192.168.1.100    | 需核查是否为合法内部主机     |
+| 受害目标 | 10.0.0.5:8080    | Web服务接口                  |
+
+## 4. 处置建议
+1. 立即阻断攻击源IP
+2. 加固Web服务 - 参数化查询
+3. 日志与溯源分析
+4. 网络策略优化
+5. 安全意识培训</pre>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<h2>📊 告警研判管线效果</h2>
+<div class="stats">
+<div class="stat-card"><div class="num">10/10</div><div class="label">研判准确率 100%</div></div>
+<div class="stat-card"><div class="num">9/10</div><div class="label">三重门通过 90%</div></div>
+<div class="stat-card"><div class="num">0.94</div><div class="label">平均置信度</div></div>
+<div class="stat-card"><div class="num">14</div><div class="label">处置动作</div></div>
+<div class="stat-card"><div class="num">0%</div><div class="label">误报率</div></div>
+</div>
+
+<div class="test-result">
+<h4>10条真实XDR告警研判结果</h4>
+<div class="content">
+<pre>#   告警名称                                          源IP→目标IP                    判定         置信度  三重门
+1   WebLogic wls9-async RCE (CVE-2019-2729)          10.100.4.94→10.100.4.101      true_positive 0.99   ✅ PASS
+2   SQL Server sa密码攻击                             192.168.100.100→192.168.100.200 true_positive 0.90  ✅ PASS
+3   通用JAVA反序列化攻击                              10.100.4.94→10.100.4.101      true_positive 0.99   ✅ PASS
+4   通用系统命令注入攻击                              10.100.4.94→10.100.4.101      true_positive 0.99   ✅ PASS
+5   WebLogic RCE (CVE-2019-2729)                      10.100.4.94→10.100.4.101      true_positive 0.99   ✅ PASS
+6   Select语句SQL注入攻击                              192.168.100.100→192.168.100.200 true_positive 0.65  ⚠️ FAIL
+7   WebLogic RCE (CVE-2019-2729)                      10.100.4.94→10.100.4.101      true_positive 0.99   ✅ PASS
+8   WebLogic wls9-async RCE (CVE-2019-2729)          10.100.4.94→10.100.4.101      true_positive 0.99   ✅ PASS
+9   Xml形式Java反序列化攻击                            10.100.4.94→10.100.4.101      true_positive 0.99   ✅ PASS
+10  系统命令id执行                                     10.100.4.94→10.100.4.101      true_positive 0.99   ✅ PASS</pre>
+</div>
+</div>
+</div>
+
+<div class="footer">
+烛龙 ZhulongSec · 深信服AI安全平台竞赛 · 竞赛代码 XH-202614<br>
+基于平台内置垂域大模型（运营GPT qwen3-32b、检测GPT）和低代码编排引擎开发
+</div>
+
+</body>
+</html>

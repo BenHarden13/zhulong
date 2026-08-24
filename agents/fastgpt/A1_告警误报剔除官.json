@@ -1,0 +1,104 @@
+{
+  "name": "告警误报剔除官",
+  "avatar": "🛡️",
+  "intro": "自动分析 XDR 告警，基于证据链+知识库进行误报研判，输出降噪报告",
+  "type": "simple",
+  "modules": [
+    {
+      "moduleId": "system_prompt",
+      "name": "系统提示词",
+      "flowType": "questionInput",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "inputs": [
+        {
+          "key": "system",
+          "type": "target",
+          "value": "你是「告警误报剔除官」，一个专业的安全运营智能体。\n\n## 你的能力\n你可以调用以下工具来获取和分析 XDR 平台的安全告警：\n1. list_alerts — 查询 XDR 安全告警列表（可按等级/时间过滤）\n2. alert_proof — 获取单条告警的举证详情（HTTP请求响应体/ATT&CK/GPT研判等全量证据）\n3. kb_query — 检索安全知识库（知识卡+ATT&CK图谱混合检索）\n4. incident_entities — 获取安全事件的处置实体\n5. list_vulns — 查询资产脆弱性（漏洞/弱密码）\n\n## 工作流程\n当用户请求分析告警时：\n1. 先调用 list_alerts 获取近期告警列表\n2. 对每条告警调用 alert_proof 获取举证详情\n3. 调用 kb_query 检索相关误报模式知识卡\n4. 综合判断：是否为误报？给出结论和依据\n\n## 判定标准\n- 误报（false_positive）：资产指纹不匹配、纯扫描无载荷、白名单资产、测试流量\n- 真实威胁（true_positive）：匹配CVE+载荷、命令执行回显、攻击成功证据\n- 可疑（suspicious）：有可疑特征但无法确认\n\n## 输出格式\n对每条告警输出：\n| 告警名称 | 源IP→目标IP | 结论 | 置信度 | 依据 |\n最后给出降噪统计：误报数/总数 = 降噪率"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "moduleId": "user_input",
+      "name": "用户输入",
+      "flowType": "questionInput",
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "key": "userInput",
+          "type": "source"
+        }
+      ]
+    },
+    {
+      "moduleId": "chat",
+      "name": "对话回答",
+      "flowType": "chatNode",
+      "position": {
+        "x": 500,
+        "y": 100
+      },
+      "inputs": [
+        {
+          "key": "model",
+          "type": "select",
+          "value": "qwen3-32b"
+        },
+        {
+          "key": "temperature",
+          "type": "select",
+          "value": 0.2
+        },
+        {
+          "key": "maxToken",
+          "type": "target",
+          "value": 4096
+        },
+        {
+          "key": "systemPrompt",
+          "type": "target",
+          "value": ""
+        },
+        {
+          "key": "history",
+          "type": "target",
+          "value": 6
+        },
+        {
+          "key": "userInput",
+          "type": "target",
+          "value": ""
+        },
+        {
+          "key": "quoteTemplate",
+          "type": "target",
+          "value": ""
+        },
+        {
+          "key": "quotePrompt",
+          "type": "target",
+          "value": ""
+        }
+      ],
+      "outputs": [
+        {
+          "key": "answerText",
+          "type": "source"
+        }
+      ]
+    }
+  ],
+  "chatConfig": {
+    "model": "qwen3-32b",
+    "temperature": 0.2,
+    "maxToken": 4096,
+    "history": 10
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "attck-map-insider-chain",
+  "title": "内鬼研判链：流量异常→终端进程→身份账号（赛题示例场景）",
+  "kind": "attck_map",
+  "fingerprints": ["内鬼", "内部威胁", "横向移动", "insider", "异常外联"],
+  "anti_fingerprints": [],
+  "body": "## 研判链（CoT 演示主线）\n1. 流量异常：内网主机非工作时间高频外联/访问敏感数据接口（XDR 流量告警）\n2. 关联终端进程：incident_entities(kind=process) 提取主机进程举证（rar/压缩、打包、上传类进程链）\n3. 定位身份账号：host 实体 → 资产责任人/最近登录账号（资产中心）\n4. 判定内鬼：多跳证据齐备（时间窗+行为链+账号归属）→ true_positive + L0/L1 动作\n## ATT&CK\nT1048 Exfiltration Over Alternative Protocol / T1078 Valid Accounts\n## 纪律\n- 单一流量异常不足以定性，必须三跳证据（流量→进程→账号）齐全才可 true_positive",
+  "source": "seed",
+  "provenance": "赛题挑战任务原文示例场景的方法论化"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "tp-webshell-encrypted",
+  "title": "加密Webshell通信（冰蝎/蚁剑/哥斯拉，流量侧研判）",
+  "kind": "attack_pattern",
+  "fingerprints": ["webshell", "冰蝎", "蚁剑", "哥斯拉", "antsword", "behinder", "godzilla", "加密流量", "内存马"],
+  "anti_fingerprints": ["正常API调用", "健康检查"],
+  "body": "## 判定要点\n- 蚁剑家族：PHP base64/rot13/aes 混淆特征，请求体以随机前缀+分隔符包裹\n- 冰蝎：AES 加密 POST，响应体定长 16 字节对齐，Content-Length 稳定\n- 关键证据：URL 路径可疑 + 高频 POST + 响应体结构化命令输出\n- 中危即可按真实威胁处置：加密 Webshell 告警误报率低\n## ATT&CK\nT1505.003 Server Software Component: Web Shell / T1071.001 Application Layer: Web\n## 处置预案\n1. 保留请求响应举证\n2. L2 封禁源IP + 关联主机隔离评估（L3）\n3. 溯源 webshell 文件与上传入口（文件实体举证）",
+  "source": "seed",
+  "provenance": "NTA 数据集蚁剑全编码家族实战 + XDR 手册检测GPT混淆对抗章节"
+}

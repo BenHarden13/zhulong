@@ -1,0 +1,12 @@
+{
+  "workflow_alert_analyzer": "6a8aeeacfe546c5f33a35f9d",
+  "xdr_mcp_workflow": "6a8af356fe546c5f33a363f2",
+  "deep_workflow_final": "6a8be7f8fe546c5f33a3804f",
+  "deep_workflow_intermediate": "6a8be5b0fe546c5f33a37bda",
+  "_notes": {
+    "deep_workflow_final": "烛龙·XDR安全告警研判官(深度工作流) - 三阶段工作流(意图识别->研判分析->报告生成),已发布,已测试通过",
+    "xdr_mcp_workflow": "烛龙·XDR安全告警研判官(MCP工具版) - 6节点含MCP alerts工具,草稿已更新但发布机制未跑通",
+    "workflow_alert_analyzer": "烛龙·安全告警研判官(工作流版) - 4节点简化版,早期测试用",
+    "deep_workflow_intermediate": "中间产物(copy-modify-copy的第一步copy),用于发布工作流"
+  }
+}

@@ -1,0 +1,73 @@
+# === 敏感信息（绝对不能上传）===
+.env
+*.env
+config/local.py
+config/secrets.py
+
+# === Playwright 浏览器 Profile（含 Cookie/会话，必须排除）===
+.pw-profile/
+.pw-sta-profile/
+.pw-*/
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so
+venv/
+.venv/
+env/
+
+# === 日志和临时文件 ===
+logs/*.json
+logs/*.jsonl
+logs/*.txt
+logs/*.log
+*.tmp
+*.bak
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === OS ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === 大文件/数据集 ===
+*.zip
+*.pcap
+*.pcapng
+*.pdf
+data/raw/
+参考材料/
+_reference/
+
+# === 测试临时产物 ===
+scripts/_*.py
+scripts/test_*.py
+scripts/debug_*.py
+scripts/_debug_*.py
+scripts/fix_mcp_workflow_v*.py
+scripts/cleanup_agents*.py
+scripts/try_delete_endpoint.py
+scripts/copy_*.py
+scripts/check_*.py
+scripts/get_*.py
+scripts/show_*.py
+scripts/probe_*.py
+scripts/investigate_*.py
+scripts/list_*.py
+scripts/verify_update.py
+scripts/try_update_apis.py
+scripts/analyze_workflow_structure.py
+scripts/manage_fastgpt.py
+scripts/gen_fastgpt_agents.py
+scripts/create_*.py

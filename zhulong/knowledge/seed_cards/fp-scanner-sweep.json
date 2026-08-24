@@ -1,0 +1,10 @@
+{
+  "id": "fp-scanner-sweep",
+  "title": "扫描器/探针巡检类误报（少量端口探测、无载荷命中）",
+  "kind": "false_positive",
+  "fingerprints": ["端口扫描", "扫描器", "nmap", "masscan", "网站扫描", "探测", "suricata"],
+  "anti_fingerprints": ["webshell", "命令执行成功", "失陷", "境外C2回连", "冰蝎", "蚁剑"],
+  "body": "## 判定要点\n- 告警仅为少量端口/目录探测，无攻击载荷细节，无响应体回显\n- 源IP为已知扫描器/安全设备/上级单位巡检IP → 高置信误报\n- 若持续高频且伴随载荷命中（SQL注入回显、webshell 200）→ 升级为真实攻击\n## 处置\n1. 核对源IP归属（资产库/情报）\n2. 单次低频 → 标记忽略/加白\n3. 高频 → L2 封禁并报备",
+  "source": "seed",
+  "provenance": "安全运营经验：XDR IPS 类告警误报首因"
+}

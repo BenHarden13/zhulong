@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>烛龙 · CoT 证据链时间线</title>
+<style>
+  :root{--bg:#0b1220;--card:#121a2b;--line:#1f2b45;--txt:#dbe4f5;--dim:#7c8bb0;
+        --c-perceive:#4da3ff;--c-plan:#b085ff;--c-tool:#2fd1a3;--c-fact:#ffc65c;
+        --c-reason:#8fa3c8;--c-verdict:#ff7a90;--c-action:#ff9f43;--c-relay:#5ce1e6;--c-stop:#ff5252}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);
+    font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+  header{padding:18px 28px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center}
+  header h1{font-size:18px;margin:0} header .sub{color:var(--dim);font-size:12px}
+  main{max-width:1080px;margin:0 auto;padding:24px 20px 80px}
+  .case{margin-bottom:36px} .case h2{font-size:15px;color:var(--dim);font-weight:600;margin:0 0 12px}
+  .tl{border-left:2px solid var(--line);margin-left:10px;padding-left:22px;display:flex;flex-direction:column;gap:14px}
+  .ev{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;position:relative}
+  .ev::before{content:"";position:absolute;left:-29px;top:16px;width:11px;height:11px;border-radius:50%;
+    background:var(--c-reason);box-shadow:0 0 0 3px var(--bg)}
+  .ev.perceive::before{background:var(--c-perceive)} .ev.plan::before{background:var(--c-plan)}
+  .ev.tool_call::before{background:var(--c-tool)} .ev.fact::before{background:var(--c-fact)}
+  .ev.verdict::before{background:var(--c-verdict)} .ev.action::before{background:var(--c-action)}
+  .ev.relay::before{background:var(--c-relay)} .ev.stoploss::before{background:var(--c-stop)}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;margin-right:8px;
+    background:#1c2740;color:var(--dim)}
+  .head{font-weight:600;font-size:13.5px} .mono{font-family:Consolas,monospace;font-size:12px;color:var(--dim)}
+  pre{background:#0d1526;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;
+    font-size:12px;color:#a8c7fa;margin:8px 0 0;max-height:220px}
+  .pill{font-size:11px;padding:1px 8px;border-radius:12px;border:1px solid var(--line);margin-right:6px}
+  .ok{color:#2fd1a3;border-color:#1d5c49} .bad{color:#ff7a90;border-color:#6b2536}
+  .warn{color:#ffc65c;border-color:#6b5a24} .risk{font-weight:700}
+  .L0{color:#2fd1a3}.L1{color:#4da3ff}.L2{color:#ffc65c}.L3{color:#ff7a90}
+  #drop{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--dim);
+    cursor:pointer;margin-top:14px} #drop.hover{border-color:var(--c-perceive)}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>🐉 烛龙 · CoT 证据链时间线</h1>
+  <span class="sub">logs/cot.jsonl 回放 —— 每个结论可回溯到证据锚点</span>
+  <input type="file" id="file" accept=".jsonl" style="margin-left:auto">
+</header>
+<main>
+  <div id="drop">点击选择或将 logs/cot.jsonl 拖入此处</div>
+  <div id="out"></div>
+</main>
+<script>
+const TYPE_META={perceive:["感知","head"],plan:["规划","head"],tool_call:["工具调用","head"],
+  fact:["事实","head"],reasoning:["推理","head"],verdict:["研判","head"],action:["处置","head"],
+  relay:["接力","head"],stoploss:["止损","head"]};
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function evHtml(e){
+  const [label]=TYPE_META[e.type]||[e.type];
+  let body="";
+  if(e.type==="perceive")body=`<div class="head">${esc(e.summary)}</div><pre>${esc(JSON.stringify(e.alert,null,1))}</pre>`;
+  else if(e.type==="plan")body=`<div class="head">目标：${esc(e.goal)}</div><div class="bar">${(e.steps||[]).map(s=>`<span class="pill">${esc(s)}</span>`).join("")}</div>`;
+  else if(e.type==="tool_call")body=`<div class="head mono">${esc(e.tool)}(${esc(JSON.stringify(e.params))}) → 新增事实 ${e.new_facts}</div><pre>${esc(e.result)}</pre>`;
+  else if(e.type==="fact")body=`<div class="head"><span class="pill">${esc(e.kind)}</span>${esc(e.key)}</div><div class="mono">来源: ${esc(e.source)} | 证据: ${esc(e.evidence)}</div>`;
+  else if(e.type==="reasoning")body=`<div class="head">${esc(e.thought)}</div>`;
+  else if(e.type==="verdict"){
+    const g=e.gates||{},chain=(e.evidence_chain||[]).map(c=>
+      `<div><span class="pill ${c.hit?"ok":"bad"}">${c.hit?"✓锚定":"✗未锚定"}</span>${esc(c.claim)}</div>`).join("");
+    body=`<div class="head">结论：<b>${esc(e.conclusion)}</b> · 置信 ${e.confidence} ${e.passed?'<span class="pill ok">三重校验通过</span>':'<span class="pill bad">未通过</span>'}</div>
+      <div class="bar">${chain}</div><div class="mono">${esc(e.reason)}</div>`;}
+  else if(e.type==="action")body=`<div class="head">${esc(e.action)} <span class="risk ${esc(e.risk)}">${esc(e.risk)}</span> → ${esc(e.decision)}（置信 ${e.confidence}）${e.rollback_available?'<span class="pill warn">可回滚</span>':''}</div>`;
+  else if(e.type==="relay")body=`<pre>${esc(e.relay)}</pre>`;
+  else if(e.type==="stoploss")body=`<div class="head">⛔ ${esc(e.reason)}</div>`;
+  else body=`<pre>${esc(JSON.stringify(e,null,1))}</pre>`;
+  return `<div class="ev ${e.type}"><span class="tag">${label}</span><span class="mono">${new Date((e.ts||0)*1000).toLocaleTimeString()}</span>${body}</div>`;
+}
+function render(events){
+  const cases={};
+  events.forEach(e=>{(cases[e.case||"default"]=cases[e.case||"default"]||[]).push(e)});
+  document.getElementById("out").innerHTML=Object.entries(cases).map(([c,evs])=>
+    `<div class="case"><h2>案例 ${esc(c)} · ${evs.length} 步</h2><div class="tl">${evs.map(evHtml).join("")}</div></div>`).join("");
+}
+function loadText(t){const evs=t.split("\n").filter(l=>l.trim()).map(l=>{try{return JSON.parse(l)}catch{return null}}).filter(Boolean);render(evs)}
+document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(loadText)};
+const drop=document.getElementById("drop");
+drop.onclick=()=>document.getElementById("file").click();
+["dragover","dragleave","drop"].forEach(t=>drop.addEventListener(t,ev=>{ev.preventDefault();
+  drop.classList.toggle("hover",t==="dragover");
+  if(t==="drop"){const f=ev.dataTransfer.files[0];if(f)f.text().then(loadText)}}));
+fetch("logs/cot.jsonl").then(r=>r.ok?r.text():Promise.reject()).then(loadText).catch(()=>{});
+</script>
+</body>
+</html>
